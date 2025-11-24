@@ -1,0 +1,786 @@
+=== RAG SERVICE LOG START ===
+[2025-11-06 17:23:57] 🚀 Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-06 20:06:58] 🚀 Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-06 20:14:29] 📤 Nhận yêu cầu upload doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5', file='D:\khoaLuan\giaSuApp\gia-su-be\giasuapp\uploads\documents\f59a5d9d-4a38-46d8-a378-e2e27cb43aaa_1762434869250.pdf'
+[2025-11-06 20:16:46] 🧠 indexing_summary.py stdout:
+Bắt đầu tạo SummaryIndex cho 1 tài liệu...
+Đang phân tích PDF: f59a5d9d-4a38-46d8-a378-e2e27cb43aaa_1762434869250.pdf
+Started parsing the file under job_id caca9f2e-da05-4ccd-b474-5c02a9b513b4
+Tổng cộng 7 document (sau khi gộp).
+Tổng số node sau chunk & merge: 11
+
+Đang sinh summary cho từng node...
+Node 1: đã sinh summary (315 ký tự).
+Node 2: đã sinh summary (437 ký tự).
+Node 3: đã sinh summary (608 ký tự).
+Node 4: đã sinh summary (395 ký tự).
+Node 5: đã sinh summary (1158 ký tự).
+Node 6: đã sinh summary (407 ký tự).
+Node 7: đã sinh summary (488 ký tự).
+Node 8: đã sinh summary (867 ký tự).
+Node 9: đã sinh summary (376 ký tự).
+Node 10: đã sinh summary (632 ký tự).
+Node 11: đã sinh summary (457 ký tự).
+
+Đang tạo SummaryIndex...
+SummaryIndex đã lưu tại: ./summary_index/4d729787-3084-47c0-87ac-9b9e8c099ab5
+
+[2025-11-06 20:22:05] 📘 indexing_vectorstore.py stdout:
+Summarization pipeline đã tải.
+Groq + Embedding model đã sẵn sàng (sentence-transformers/all-MiniLM-L6-v2)
+--- Bắt đầu Quy trình RAG Builder ---
+📘 Đang phân tích PDF: f59a5d9d-4a38-46d8-a378-e2e27cb43aaa_1762434869250.pdf
+Started parsing the file under job_id 602c46bb-c45c-45f4-9bdc-4b0a71dc7d93
+Tổng cộng 1 document (sau khi gộp).
+Bắt đầu Two-Tier Chunking...
+  - Tạo ra 9 Semantic Node (Parent).
+  - Chia nhỏ thành 36 Leaf Node.
+  - Gộp các node nhỏ (<20 ký tự) còn 36 node cuối cùng.
+
+Đang chạy extractor để tạo metadata (chỉ Keywords)...
+Batch 1/4 hoàn tất (10 nodes)
+Batch 2/4 hoàn tất (10 nodes)
+Batch 3/4 hoàn tất (10 nodes)
+Batch 4/4 hoàn tất (6 nodes)
+
+Tổng số node đã gắn keyword metadata: 36
+Thêm Overlap (30 ký tự): Hoàn thành.
+Đang tạo index trong Chroma (collection: document_rag)...
+Đã lưu 36 node vào Chroma (./chroma_db)
+Index đã được tạo thành công!
+
+[2025-11-06 20:22:05] ✅ Đã index và reload 4d729787-3084-47c0-87ac-9b9e8c099ab5 thành công!
+[2025-11-06 20:22:47] 📩 Nhận truy vấn doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5', question='aaa...'
+[2025-11-06 20:22:47] 🔍 Dùng VECTORSTORE INDEX
+[2025-11-06 20:22:51] ✅ Truy vấn hoàn tất cho '4d729787-3084-47c0-87ac-9b9e8c099ab5', lấy 5 nguồn.
+[2025-11-06 20:23:07] 📩 Nhận truy vấn doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5', question='tóm tắt file cho tôi...'
+[2025-11-06 20:23:07] 🔍 Dùng SUMMARY INDEX
+[2025-11-06 20:26:51] ✅ Truy vấn hoàn tất cho '4d729787-3084-47c0-87ac-9b9e8c099ab5', lấy 5 nguồn.
+[2025-11-06 20:26:51] 📩 Nhận truy vấn doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5', question='toán tử là gì...'
+[2025-11-06 20:26:51] 🔍 Dùng VECTORSTORE INDEX
+[2025-11-06 20:27:07] ✅ Truy vấn hoàn tất cho '4d729787-3084-47c0-87ac-9b9e8c099ab5', lấy 5 nguồn.
+[2025-11-06 20:27:53] 📩 Nhận truy vấn doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5', question='cách khai báo biến...'
+[2025-11-06 20:27:53] 🔍 Dùng VECTORSTORE INDEX
+[2025-11-06 20:31:07] ✅ Truy vấn hoàn tất cho '4d729787-3084-47c0-87ac-9b9e8c099ab5', lấy 5 nguồn.
+[2025-11-06 20:31:07] 📩 Nhận truy vấn doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5', question='khai báo biến...'
+[2025-11-06 20:31:07] 🔍 Dùng VECTORSTORE INDEX
+[2025-11-06 20:31:10] ✅ Truy vấn hoàn tất cho '4d729787-3084-47c0-87ac-9b9e8c099ab5', lấy 5 nguồn.
+[2025-11-06 20:31:28] 📩 Nhận truy vấn doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5', question='file này dùng để làm j...'
+[2025-11-06 20:31:28] 🔍 Dùng VECTORSTORE INDEX
+[2025-11-06 20:31:39] ✅ Truy vấn hoàn tất cho '4d729787-3084-47c0-87ac-9b9e8c099ab5', lấy 5 nguồn.
+[2025-11-06 20:34:09] 📩 Nhận truy vấn doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5', question='tóm tắt tài liệu...'
+[2025-11-06 20:34:09] 🔍 Dùng SUMMARY INDEX
+[2025-11-06 20:34:12] ❌ Lỗi trong query_rag: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per day (TPD): Limit 500000, Used 497904, Requested 2523. Please try again in 1m13.7856s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[2025-11-06 20:34:32] 📩 Nhận truy vấn doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5', question='tóm tắt tài liệu...'
+[2025-11-06 20:34:32] 🔍 Dùng SUMMARY INDEX
+[2025-11-06 20:34:35] ❌ Lỗi trong query_rag: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per day (TPD): Limit 500000, Used 497774, Requested 2731. Please try again in 1m27.264s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[2025-11-06 20:35:21] 📩 Nhận truy vấn doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5', question='khai báo biến...'
+[2025-11-06 20:35:21] 🔍 Dùng VECTORSTORE INDEX
+[2025-11-06 20:35:23] ❌ Lỗi trong query_rag: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per day (TPD): Limit 500000, Used 497496, Requested 2954. Please try again in 1m17.759999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[2025-11-06 20:35:43] 📩 Nhận truy vấn doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5', question='khai báo biến...'
+[2025-11-06 20:35:43] 🔍 Dùng VECTORSTORE INDEX
+[2025-11-06 20:36:42] ✅ Truy vấn hoàn tất cho '4d729787-3084-47c0-87ac-9b9e8c099ab5', lấy 5 nguồn.
+[2025-11-07 08:31:23] 🚀 Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-07 08:34:36] 📩 Nhận truy vấn doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5', question='dfsdf...'
+[2025-11-07 08:34:36] 🔍 Dùng VECTORSTORE INDEX
+[2025-11-07 08:34:38] ✅ Truy vấn hoàn tất cho '4d729787-3084-47c0-87ac-9b9e8c099ab5', lấy 5 nguồn.
+[2025-11-07 08:34:48] 📩 Nhận truy vấn doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5', question='tóm tắt tài liệu...'
+[2025-11-07 08:34:48] 🔍 Dùng SUMMARY INDEX
+[2025-11-07 08:37:30] ✅ Truy vấn hoàn tất cho '4d729787-3084-47c0-87ac-9b9e8c099ab5', lấy 5 nguồn.
+[2025-11-07 08:37:52] 📩 Nhận truy vấn doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5', question='các kiểu dữ liệu cơ sở...'
+[2025-11-07 08:37:52] 🔍 Dùng VECTORSTORE INDEX
+[2025-11-07 08:38:02] ✅ Truy vấn hoàn tất cho '4d729787-3084-47c0-87ac-9b9e8c099ab5', lấy 5 nguồn.
+[2025-11-07 08:38:28] 📩 Nhận truy vấn doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5', question='hàm acos là gì...'
+[2025-11-07 08:38:28] 🔍 Dùng VECTORSTORE INDEX
+[2025-11-07 08:38:33] ✅ Truy vấn hoàn tất cho '4d729787-3084-47c0-87ac-9b9e8c099ab5', lấy 5 nguồn.
+[2025-11-07 08:47:56] 📤 Nhận yêu cầu upload doc_id='7ef4f550-9cb9-470b-a25d-48fb72cd54fb', file='D:\khoaLuan\giaSuApp\gia-su-be\giasuapp\uploads\documents\7c544c60-b323-436f-b2b5-4a4a7416d56a_1762480076263.pdf'
+[2025-11-07 08:55:58] 🧠 indexing_summary.py stdout:
+Bắt đầu tạo SummaryIndex cho 1 tài liệu...
+Đang phân tích PDF: 7c544c60-b323-436f-b2b5-4a4a7416d56a_1762480076263.pdf
+Started parsing the file under job_id 04314db8-2ffd-4a85-9403-86a247f93955
+Tổng cộng 36 document (sau khi gộp).
+Tổng số node sau chunk & merge: 77
+
+Đang sinh summary cho từng node...
+Node 1: đã sinh summary (495 ký tự).
+Node 2: đã sinh summary (528 ký tự).
+Node 3: đã sinh summary (664 ký tự).
+Node 4: đã sinh summary (547 ký tự).
+Node 5: đã sinh summary (392 ký tự).
+Node 6: đã sinh summary (712 ký tự).
+Node 7: đã sinh summary (311 ký tự).
+Node 8: đã sinh summary (2372 ký tự).
+Node 9: đã sinh summary (743 ký tự).
+Node 10: đã sinh summary (247 ký tự).
+Node 11: đã sinh summary (491 ký tự).
+Node 12: đã sinh summary (361 ký tự).
+Node 13: đã sinh summary (707 ký tự).
+Node 14: đã sinh summary (610 ký tự).
+Node 15: đã sinh summary (195 ký tự).
+Node 16: đã sinh summary (302 ký tự).
+Node 17: đã sinh summary (762 ký tự).
+Node 18: đã sinh summary (532 ký tự).
+Node 19: đã sinh summary (627 ký tự).
+Node 20: đã sinh summary (328 ký tự).
+Node 21: đã sinh summary (870 ký tự).
+Node 22: đã sinh summary (398 ký tự).
+Node 23: đã sinh summary (529 ký tự).
+Node 24: đã sinh summary (521 ký tự).
+Node 25: đã sinh summary (572 ký tự).
+Node 26: đã sinh summary (303 ký tự).
+Node 27: đã sinh summary (736 ký tự).
+Node 28: đã sinh summary (536 ký tự).
+Node 29: đã sinh summary (818 ký tự).
+Node 30: đã sinh summary (443 ký tự).
+Node 31: đã sinh summary (328 ký tự).
+Node 32: đã sinh summary (351 ký tự).
+Node 33: đã sinh summary (631 ký tự).
+Node 34: đã sinh summary (586 ký tự).
+Node 35: đã sinh summary (51 ký tự).
+Node 36: đã sinh summary (627 ký tự).
+Node 37: đã sinh summary (424 ký tự).
+Node 38: đã sinh summary (663 ký tự).
+Node 39: đã sinh summary (435 ký tự).
+Node 40: đã sinh summary (483 ký tự).
+Node 41: đã sinh summary (1183 ký tự).
+Node 42: đã sinh summary (769 ký tự).
+Node 43: đã sinh summary (452 ký tự).
+Node 44: đã sinh summary (391 ký tự).
+Node 45: đã sinh summary (514 ký tự).
+Node 46: đã sinh summary (395 ký tự).
+Node 47: đã sinh summary (459 ký tự).
+Node 48: đã sinh summary (584 ký tự).
+Node 49: đã sinh summary (281 ký tự).
+Node 50: đã sinh summary (990 ký tự).
+Node 51: đã sinh summary (627 ký tự).
+Node 52: đã sinh summary (758 ký tự).
+Node 53: đã sinh summary (497 ký tự).
+Node 54: đã sinh summary (652 ký tự).
+Node 55: đã sinh summary (305 ký tự).
+Node 56: đã sinh summary (399 ký tự).
+Node 57: đã sinh summary (435 ký tự).
+Node 58: đã sinh summary (728 ký tự).
+Node 59: đã sinh summary (319 ký tự).
+Node 60: đã sinh summary (780 ký tự).
+Node 61: đã sinh summary (573 ký tự).
+Node 62: đã sinh summary (1454 ký tự).
+Node 63: đã sinh summary (697 ký tự).
+Node 64: đã sinh summary (419 ký tự).
+Node 65: đã sinh summary (696 ký tự).
+Node 66: đã sinh summary (288 ký tự).
+Node 67: đã sinh summary (447 ký tự).
+Node 68: đã sinh summary (770 ký tự).
+Node 69: đã sinh summary (336 ký tự).
+Node 70: đã sinh summary (873 ký tự).
+Node 71: đã sinh summary (436 ký tự).
+Node 72: đã sinh summary (1429 ký tự).
+Node 73: đã sinh summary (628 ký tự).
+Node 74: đã sinh summary (498 ký tự).
+Node 75: đã sinh summary (624 ký tự).
+Node 76: đã sinh summary (545 ký tự).
+Node 77: đã sinh summary (430 ký tự).
+
+Đang tạo SummaryIndex...
+Lỗi trong quá trình xử lý: Metadata length (1082) is longer than chunk size (1024). Consider increasing the chunk size or decreasing the size of your metadata to avoid this.
+
+[2025-11-07 09:15:08] 📘 indexing_vectorstore.py stdout:
+Summarization pipeline đã tải.
+Groq + Embedding model đã sẵn sàng (sentence-transformers/all-MiniLM-L6-v2)
+--- Bắt đầu Quy trình RAG Builder ---
+📘 Đang phân tích PDF: 7c544c60-b323-436f-b2b5-4a4a7416d56a_1762480076263.pdf
+Started parsing the file under job_id f9386d89-2e69-465a-ab11-fe1859e3916d
+Tổng cộng 12 document (sau khi gộp).
+Bắt đầu Two-Tier Chunking...
+  - Tạo ra 80 Semantic Node (Parent).
+  - Chia nhỏ thành 249 Leaf Node.
+  - Gộp các node nhỏ (<20 ký tự) còn 243 node cuối cùng.
+
+Đang chạy extractor để tạo metadata (chỉ Keywords)...
+Batch 1/25 hoàn tất (10 nodes)
+Batch 2/25 hoàn tất (10 nodes)
+Lỗi batch 3: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Used 5940, Requested 537. Please try again in 4.77s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Đợi 10s rồi thử lại...
+Batch 4/25 hoàn tất (10 nodes)
+Lỗi batch 5: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Used 5906, Requested 491. Please try again in 3.969999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Đợi 10s rồi thử lại...
+Batch 6/25 hoàn tất (10 nodes)
+Lỗi batch 7: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Used 5498, Requested 516. Please try again in 140ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Đợi 10s rồi thử lại...
+Batch 8/25 hoàn tất (10 nodes)
+Batch 9/25 hoàn tất (10 nodes)
+Lỗi batch 10: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Used 5902, Requested 468. Please try again in 3.7s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Đợi 10s rồi thử lại...
+Batch 11/25 hoàn tất (10 nodes)
+Batch 12/25 hoàn tất (10 nodes)
+Batch 13/25 hoàn tất (10 nodes)
+Batch 14/25 hoàn tất (10 nodes)
+Batch 15/25 hoàn tất (10 nodes)
+Batch 16/25 hoàn tất (10 nodes)
+Lỗi batch 17: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Used 5874, Requested 506. Please try again in 3.8s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Đợi 10s rồi thử lại...
+Batch 18/25 hoàn tất (10 nodes)
+Batch 19/25 hoàn tất (10 nodes)
+Batch 20/25 hoàn tất (10 nodes)
+Lỗi batch 21: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Used 5913, Requested 542. Please try again in 4.55s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Đợi 10s rồi thử lại...
+Batch 22/25 hoàn tất (10 nodes)
+Batch 23/25 hoàn tất (10 nodes)
+Lỗi batch 24: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Used 5919, Requested 562. Please try again in 4.81s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Đợi 10s rồi thử lại...
+Batch 25/25 hoàn tất (3 nodes)
+
+Tổng số node đã gắn keyword metadata: 173
+Thêm Overlap (30 ký tự): Hoàn thành.
+Đang tạo index trong Chroma (collection: document_rag)...
+Đã lưu 173 node vào Chroma (./chroma_db)
+Index đã được tạo thành công!
+
+[2025-11-07 09:15:08] ✅ Đã index và reload 7ef4f550-9cb9-470b-a25d-48fb72cd54fb thành công!
+[2025-11-07 09:16:22] 📩 Nhận truy vấn doc_id='7ef4f550-9cb9-470b-a25d-48fb72cd54fb', question='tài liệu này dùng để làm j...'
+[2025-11-07 09:16:22] 🔍 Dùng VECTORSTORE INDEX
+[2025-11-07 09:16:22] ✅ Truy vấn hoàn tất cho '7ef4f550-9cb9-470b-a25d-48fb72cd54fb', lấy 5 nguồn.
+[2025-11-07 09:16:39] 📩 Nhận truy vấn doc_id='7ef4f550-9cb9-470b-a25d-48fb72cd54fb', question='các kiểu dữ liệu...'
+[2025-11-07 09:16:39] 🔍 Dùng VECTORSTORE INDEX
+[2025-11-07 09:16:40] ✅ Truy vấn hoàn tất cho '7ef4f550-9cb9-470b-a25d-48fb72cd54fb', lấy 5 nguồn.
+[2025-11-07 09:16:55] 📩 Nhận truy vấn doc_id='7ef4f550-9cb9-470b-a25d-48fb72cd54fb', question='cách khai báo biến...'
+[2025-11-07 09:16:55] 🔍 Dùng VECTORSTORE INDEX
+[2025-11-07 09:16:55] ✅ Truy vấn hoàn tất cho '7ef4f550-9cb9-470b-a25d-48fb72cd54fb', lấy 5 nguồn.
+[2025-11-07 09:26:19] 📩 Nhận truy vấn doc_id='7ef4f550-9cb9-470b-a25d-48fb72cd54fb', question='cách khai báo biến...'
+[2025-11-07 09:26:19] 🔍 Dùng VECTORSTORE INDEX
+[2025-11-07 09:26:20] ✅ Truy vấn hoàn tất cho '7ef4f550-9cb9-470b-a25d-48fb72cd54fb', lấy 5 nguồn.
+[2025-11-07 11:17:47]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-07 11:18:59] Nhận truy vấn doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5', question='các kiểu dữ liệu...'
+[2025-11-07 11:19:01]  LLM chọn công cụ: vector_retriever
+[2025-11-07 11:19:01]  Dùng VECTORSTORE INDEX (LLM chọn hoặc fallback)
+[2025-11-07 11:19:01]  Áp dụng HyDE + StepDecompose cho truy vấn chi tiết...
+[2025-11-07 11:19:04]  Truy vấn gốc: các kiểu dữ liệu
+[2025-11-07 11:19:04]  Sau biến đổi: Dưới đây là các câu trả lời cho các câu hỏi con:
+
+1. Kiểu dữ liệu là gì và tại sao nó quan trọng trong lập trình?
+
+Kiểu dữ liệu là một khái niệm cơ bản trong lập trình, nó xác định loại dữ liệu mà biến hoặc biểu thức có thể chứa. Kiểu dữ liệu quan trọng trong lập trình vì nó giúp xác định cách xử lý và thao tác dữ liệu, đảm bảo rằng dữ liệu được sử dụng đúng cách và tránh được các lỗi.
+
+2. Có bao nhiêu kiểu dữ liệu trong lập trình C++?
+
+C++ hỗ trợ nhiều kiểu dữ liệu khác nhau, bao gồm số nguyên, ký tự, chuỗi, logic, đối tượng, và nhiều kiểu dữ liệu khác.
+
+3. Kiểu dữ liệu nào trong lập trình C++ là số nguyên?
+
+Kiểu dữ liệu số nguyên trong C++ bao gồm int, long, long long, và các biến số nguyên khác.
+
+4. Kiểu dữ liệu nào trong lập trình C++ là ký tự?
+
+Kiểu dữ liệu ký tự trong C++ là char, nó được sử dụng để lưu trữ một ký tự đơn.
+
+5. Kiểu dữ liệu nào trong lập trình C++ là chuỗi?
+
+Kiểu dữ liệu chuỗi trong C++ là string, nó được sử dụng để lưu trữ một chuỗi các ký tự.
+
+6. Kiểu dữ liệu nào trong lập trình C++ là logic?
+
+Kiểu dữ liệu logic trong C++ là bool, nó được sử dụng để lưu trữ một giá trị logic true hoặc false.
+
+7. Kiểu dữ liệu nào trong lập trình C++ là đối tượng?
+
+Kiểu dữ liệu đối tượng trong C++ là các lớp và cấu trúc, nó được sử dụng để mô hình hóa các đối tượng trong chương trình.
+
+8. Mỗi kiểu dữ liệu có đặc điểm và tính chất riêng như thế nào?
+
+Mỗi kiểu dữ liệu có đặc điểm và tính chất riêng, chẳng hạn như:
+
+- Số nguyên: có thể chứa các giá trị số nguyên, có thể thực hiện các phép toán số học.
+- Ký tự: chỉ có thể chứa một ký tự đơn, có thể thực hiện các phép toán ký tự.
+- Chuỗi: có thể chứa một chuỗi các ký tự, có thể thực hiện các phép toán chuỗi.
+- Logic: chỉ có thể chứa giá trị logic true hoặc false, có thể thực hiện các phép toán logic.
+- Đối tượng: có thể mô hình hóa các đối tượng trong chương trình, có thể thực hiện các phương thức và hành động.
+
+9. Tại sao mỗi kiểu dữ liệu lại quan trọng trong việc phát triển chương trình?
+
+Mỗi kiểu dữ liệu quan trọng trong việc phát triển chương trình vì nó giúp xác định cách xử lý và thao tác dữ liệu, đảm bảo rằng dữ liệu được sử dụng đúng cách và tránh được các lỗi.
+[2025-11-07 11:19:17] Truy vấn hoàn tất cho '4d729787-3084-47c0-87ac-9b9e8c099ab5', lấy 5 nguồn.
+[2025-11-07 11:22:02] Nhận truy vấn doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5', question='kiểu dữ liệu nguyên thủy...'
+[2025-11-07 11:22:02]  LLM chọn công cụ: vector_retriever
+[2025-11-07 11:22:02]  Dùng VECTORSTORE INDEX (LLM chọn hoặc fallback)
+[2025-11-07 11:22:02]  Áp dụng HyDE + StepDecompose cho truy vấn chi tiết...
+[2025-11-07 11:22:04]  Truy vấn gốc: kiểu dữ liệu nguyên thủy
+[2025-11-07 11:22:04]  Sau biến đổi: Kiểu dữ liệu nguyên thủy là các loại dữ liệu cơ bản không được cấu trúc, bao gồm các giá trị đơn giản như số, chuỗi, boolean, v.v.
+
+Các loại dữ liệu cơ bản thường được sử dụng để lưu trữ và xử lý dữ liệu cơ bản bao gồm:
+
+- Số nguyên (int, float, double)
+- Chuỗi (string)
+- Boolean (true/false)
+- Kiểu dữ liệu khác (như ngày, giờ, v.v.)
+
+Ví dụ về các loại dữ liệu cơ bản thường được sử dụng bao gồm:
+
+- Số nguyên: 10, 20, 30
+- Chuỗi: "Hello", "World", "Vietnam"
+- Boolean: true, false
+- Ngày: 2022-01-01, 2022-01-02
+- Giờ: 08:00, 09:00
+[2025-11-07 11:22:16] Truy vấn hoàn tất cho '4d729787-3084-47c0-87ac-9b9e8c099ab5', lấy 5 nguồn.
+[2025-11-07 14:20:46]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-07 14:21:20]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-07 14:21:51] Nhận yêu cầu upload doc_id='714386b8-1648-40b1-b99b-cbbad2fda0f8', file='D:\khoaLuan\giaSuApp\gia-su-be\giasuapp\uploads\documents\d90fe207-1c81-4f72-98f1-be94130621d4_1762500111069.pdf'
+[2025-11-07 14:29:51] indexing_summary.py stdout:
+Bắt đầu tạo SummaryIndex cho 1 tài liệu...
+Đang phân tích PDF: d90fe207-1c81-4f72-98f1-be94130621d4_1762500111069.pdf
+Started parsing the file under job_id 426a3f5e-bfbd-4977-806e-12b8af61be5d
+Tổng cộng 36 document (sau khi gộp).
+Tổng số node sau chunk & merge: 77
+
+Đang sinh summary cho từng node...
+Node 1: đã sinh summary (492 ký tự, metadata rút gọn còn 492).
+Node 2: đã sinh summary (511 ký tự, metadata rút gọn còn 500).
+Node 3: đã sinh summary (641 ký tự, metadata rút gọn còn 500).
+Node 4: đã sinh summary (540 ký tự, metadata rút gọn còn 500).
+Node 5: đã sinh summary (383 ký tự, metadata rút gọn còn 383).
+Node 6: đã sinh summary (936 ký tự, metadata rút gọn còn 500).
+Node 7: đã sinh summary (290 ký tự, metadata rút gọn còn 290).
+Node 8: đã sinh summary (1584 ký tự, metadata rút gọn còn 500).
+Node 9: đã sinh summary (485 ký tự, metadata rút gọn còn 485).
+Node 10: đã sinh summary (188 ký tự, metadata rút gọn còn 188).
+Node 11: đã sinh summary (515 ký tự, metadata rút gọn còn 500).
+Node 12: đã sinh summary (353 ký tự, metadata rút gọn còn 353).
+Node 13: đã sinh summary (431 ký tự, metadata rút gọn còn 431).
+Node 14: đã sinh summary (582 ký tự, metadata rút gọn còn 500).
+Node 15: đã sinh summary (197 ký tự, metadata rút gọn còn 197).
+Node 16: đã sinh summary (294 ký tự, metadata rút gọn còn 294).
+Node 17: đã sinh summary (753 ký tự, metadata rút gọn còn 500).
+Node 18: đã sinh summary (603 ký tự, metadata rút gọn còn 500).
+Node 19: đã sinh summary (620 ký tự, metadata rút gọn còn 500).
+Node 20: đã sinh summary (471 ký tự, metadata rút gọn còn 471).
+Node 21: đã sinh summary (855 ký tự, metadata rút gọn còn 500).
+Node 22: đã sinh summary (366 ký tự, metadata rút gọn còn 366).
+Node 23: đã sinh summary (455 ký tự, metadata rút gọn còn 455).
+Node 24: đã sinh summary (531 ký tự, metadata rút gọn còn 500).
+Node 25: đã sinh summary (500 ký tự, metadata rút gọn còn 500).
+Node 26: đã sinh summary (290 ký tự, metadata rút gọn còn 290).
+Node 27: đã sinh summary (736 ký tự, metadata rút gọn còn 500).
+Node 28: đã sinh summary (368 ký tự, metadata rút gọn còn 368).
+Node 29: đã sinh summary (691 ký tự, metadata rút gọn còn 500).
+Node 30: đã sinh summary (615 ký tự, metadata rút gọn còn 500).
+Node 31: đã sinh summary (352 ký tự, metadata rút gọn còn 352).
+Node 32: đã sinh summary (341 ký tự, metadata rút gọn còn 341).
+Node 33: đã sinh summary (679 ký tự, metadata rút gọn còn 500).
+Node 34: đã sinh summary (662 ký tự, metadata rút gọn còn 500).
+Node 35: đã sinh summary (137 ký tự, metadata rút gọn còn 137).
+Node 36: đã sinh summary (751 ký tự, metadata rút gọn còn 500).
+Node 37: đã sinh summary (413 ký tự, metadata rút gọn còn 413).
+Node 38: đã sinh summary (660 ký tự, metadata rút gọn còn 500).
+Node 39: đã sinh summary (358 ký tự, metadata rút gọn còn 358).
+Node 40: đã sinh summary (477 ký tự, metadata rút gọn còn 477).
+Node 41: đã sinh summary (1067 ký tự, metadata rút gọn còn 500).
+Node 42: đã sinh summary (741 ký tự, metadata rút gọn còn 500).
+Node 43: đã sinh summary (451 ký tự, metadata rút gọn còn 451).
+Node 44: đã sinh summary (384 ký tự, metadata rút gọn còn 384).
+Node 45: đã sinh summary (412 ký tự, metadata rút gọn còn 412).
+Node 46: đã sinh summary (395 ký tự, metadata rút gọn còn 395).
+Node 47: đã sinh summary (433 ký tự, metadata rút gọn còn 433).
+Node 48: đã sinh summary (659 ký tự, metadata rút gọn còn 500).
+Node 49: đã sinh summary (253 ký tự, metadata rút gọn còn 253).
+Node 50: đã sinh summary (942 ký tự, metadata rút gọn còn 500).
+Node 51: đã sinh summary (590 ký tự, metadata rút gọn còn 500).
+Node 52: đã sinh summary (687 ký tự, metadata rút gọn còn 500).
+Node 53: đã sinh summary (624 ký tự, metadata rút gọn còn 500).
+Node 54: đã sinh summary (687 ký tự, metadata rút gọn còn 500).
+Node 55: đã sinh summary (305 ký tự, metadata rút gọn còn 305).
+Node 56: đã sinh summary (405 ký tự, metadata rút gọn còn 405).
+Node 57: đã sinh summary (429 ký tự, metadata rút gọn còn 429).
+Node 58: đã sinh summary (404 ký tự, metadata rút gọn còn 404).
+Node 59: đã sinh summary (319 ký tự, metadata rút gọn còn 319).
+Node 60: đã sinh summary (780 ký tự, metadata rút gọn còn 500).
+Node 61: đã sinh summary (444 ký tự, metadata rút gọn còn 444).
+Node 62: đã sinh summary (1454 ký tự, metadata rút gọn còn 500).
+Node 63: đã sinh summary (745 ký tự, metadata rút gọn còn 500).
+Node 64: đã sinh summary (744 ký tự, metadata rút gọn còn 500).
+Node 65: đã sinh summary (1491 ký tự, metadata rút gọn còn 500).
+Node 66: đã sinh summary (307 ký tự, metadata rút gọn còn 307).
+Node 67: đã sinh summary (412 ký tự, metadata rút gọn còn 412).
+Node 68: đã sinh summary (675 ký tự, metadata rút gọn còn 500).
+Node 69: đã sinh summary (310 ký tự, metadata rút gọn còn 310).
+Node 70: đã sinh summary (865 ký tự, metadata rút gọn còn 500).
+Node 71: đã sinh summary (444 ký tự, metadata rút gọn còn 444).
+Node 72: đã sinh summary (1675 ký tự, metadata rút gọn còn 500).
+Node 73: đã sinh summary (486 ký tự, metadata rút gọn còn 486).
+Node 74: đã sinh summary (455 ký tự, metadata rút gọn còn 455).
+Node 75: đã sinh summary (731 ký tự, metadata rút gọn còn 500).
+Node 76: đã sinh summary (591 ký tự, metadata rút gọn còn 500).
+Node 77: đã sinh summary (415 ký tự, metadata rút gọn còn 415).
+
+Đang tạo SummaryIndex...
+ SummaryIndex đã lưu tại: ./summary_index/714386b8-1648-40b1-b99b-cbbad2fda0f8
+
+[2025-11-07 14:47:18] indexing_vectorstore.py stdout:
+Summarization pipeline đã tải.
+Groq + Embedding model đã sẵn sàng (sentence-transformers/all-MiniLM-L6-v2)
+--- Bắt đầu Quy trình RAG Builder ---
+📘 Đang phân tích PDF: d90fe207-1c81-4f72-98f1-be94130621d4_1762500111069.pdf
+Started parsing the file under job_id 9a5d4f7f-fe9f-43ed-97c4-de4a0af6a528
+Tổng cộng 12 document (sau khi gộp).
+Bắt đầu Two-Tier Chunking...
+  - Tạo ra 80 Semantic Node (Parent).
+  - Chia nhỏ thành 249 Leaf Node.
+  - Gộp các node nhỏ (<20 ký tự) còn 243 node cuối cùng.
+
+Đang chạy extractor để tạo metadata (chỉ Keywords)...
+Batch 1/25 hoàn tất (10 nodes)
+Batch 2/25 hoàn tất (10 nodes)
+Lỗi batch 3: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Used 5853, Requested 536. Please try again in 3.89s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Đợi 10s rồi thử lại...
+Batch 4/25 hoàn tất (10 nodes)
+Lỗi batch 5: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Used 5863, Requested 497. Please try again in 3.599999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Đợi 10s rồi thử lại...
+Batch 6/25 hoàn tất (10 nodes)
+Lỗi batch 7: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Used 5878, Requested 507. Please try again in 3.849999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Đợi 10s rồi thử lại...
+Batch 8/25 hoàn tất (10 nodes)
+Batch 9/25 hoàn tất (10 nodes)
+Lỗi batch 10: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Used 5891, Requested 483. Please try again in 3.74s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Đợi 10s rồi thử lại...
+Batch 11/25 hoàn tất (10 nodes)
+Lỗi batch 12: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Used 5859, Requested 540. Please try again in 3.99s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Đợi 10s rồi thử lại...
+Batch 13/25 hoàn tất (10 nodes)
+Lỗi batch 14: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Used 5891, Requested 505. Please try again in 3.96s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Đợi 10s rồi thử lại...
+Batch 15/25 hoàn tất (10 nodes)
+Lỗi batch 16: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Used 5855, Requested 485. Please try again in 3.4s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Đợi 10s rồi thử lại...
+Batch 17/25 hoàn tất (10 nodes)
+Batch 18/25 hoàn tất (10 nodes)
+Lỗi batch 19: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Used 5896, Requested 573. Please try again in 4.689999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Đợi 10s rồi thử lại...
+Batch 20/25 hoàn tất (10 nodes)
+Lỗi batch 21: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per minute (TPM): Limit 6000, Used 5930, Requested 545. Please try again in 4.75s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Đợi 10s rồi thử lại...
+Lỗi batch 22: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per day (TPD): Limit 500000, Used 499993, Requested 431. Please try again in 1m13.2672s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Đợi 10s rồi thử lại...
+Lỗi batch 23: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per day (TPD): Limit 500000, Used 499927, Requested 538. Please try again in 1m20.352s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Đợi 10s rồi thử lại...
+Lỗi batch 24: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per day (TPD): Limit 500000, Used 499850, Requested 607. Please try again in 1m18.9696s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Đợi 10s rồi thử lại...
+Lỗi batch 25: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per day (TPD): Limit 500000, Used 499986, Requested 473. Please try again in 1m19.3152s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+Đợi 10s rồi thử lại...
+
+Tổng số node đã gắn keyword metadata: 120
+Thêm Overlap (30 ký tự): Hoàn thành.
+Đang tạo index trong Chroma (collection: document_rag)...
+Đã lưu 120 node vào Chroma (./chroma_db)
+Index đã được tạo thành công!
+
+[2025-11-07 14:47:18] Đã index và reload 714386b8-1648-40b1-b99b-cbbad2fda0f8 thành công!
+[2025-11-07 14:48:31] Nhận truy vấn doc_id='714386b8-1648-40b1-b99b-cbbad2fda0f8', question='tóm tắt tài liệu này...'
+[2025-11-07 14:48:33] 🔍 LLM chọn công cụ: summary_retriever
+[2025-11-07 14:48:33] Dùng SUMMARY INDEX (LLM chọn)
+[2025-11-07 14:48:36] Lỗi trong query_rag: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per day (TPD): Limit 500000, Used 499649, Requested 2498. Please try again in 6m11.0016s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[2025-11-07 14:48:57] Nhận truy vấn doc_id='714386b8-1648-40b1-b99b-cbbad2fda0f8', question='tóm tắt tài liệu này...'
+[2025-11-07 14:48:57] 🔍 LLM chọn công cụ: summary_retriever
+[2025-11-07 14:48:57] Dùng SUMMARY INDEX (LLM chọn)
+[2025-11-07 14:49:02] Lỗi trong query_rag: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per day (TPD): Limit 500000, Used 499729, Requested 2498. Please try again in 6m24.825599999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[2025-11-07 14:56:45]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-07 14:57:17] Nhận truy vấn doc_id='714386b8-1648-40b1-b99b-cbbad2fda0f8', question='tóm tắt tài liệu...'
+[2025-11-07 14:57:19] 🔍 LLM chọn công cụ: summary_retriever
+[2025-11-07 14:57:19] Dùng SUMMARY INDEX (LLM chọn)
+[2025-11-07 14:57:23] Lỗi trong query_rag: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per day (TPD): Limit 500000, Used 499856, Requested 677. Please try again in 1m32.1024s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[2025-11-07 15:04:25]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-07 15:05:22] Nhận truy vấn doc_id='714386b8-1648-40b1-b99b-cbbad2fda0f8', question='tóm tắt tài liệu...'
+[2025-11-07 15:05:23] 🔍 LLM chọn công cụ: summary_retriever
+[2025-11-07 15:05:23] Dùng SUMMARY INDEX (LLM chọn)
+[2025-11-07 15:05:27] Lỗi trong query_rag: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per day (TPD): Limit 500000, Used 499911, Requested 504. Please try again in 1m11.712s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[2025-11-07 15:11:52] Nhận truy vấn doc_id='7eb69013-107f-49eb-9db5-c5081f14e15f', question='tóm tắt tài liệu này...'
+[2025-11-07 15:11:53] 🔍 LLM chọn công cụ: summary_retriever
+[2025-11-07 15:11:53] Dùng VECTORSTORE INDEX (LLM chọn hoặc fallback)
+[2025-11-07 15:11:54] Truy vấn hoàn tất cho '7eb69013-107f-49eb-9db5-c5081f14e15f'.
+[2025-11-07 15:12:10] Nhận truy vấn doc_id='7eb69013-107f-49eb-9db5-c5081f14e15f', question='khai báo biến...'
+[2025-11-07 15:12:22] 🔍 LLM chọn công cụ: vector_retriever
+[2025-11-07 15:12:22] Dùng VECTORSTORE INDEX (LLM chọn hoặc fallback)
+[2025-11-07 15:12:23] Lỗi trong query_rag: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per day (TPD): Limit 500000, Used 499996, Requested 1953. Please try again in 5m36.7872s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[2025-11-07 15:29:43]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-07 15:31:02] Nhận truy vấn doc_id='714386b8-1648-40b1-b99b-cbbad2fda0f8', question='tóm tắt tài liệu này...'
+[2025-11-07 15:31:04] 🔍 LLM chọn công cụ: summary_retriever
+[2025-11-07 15:31:04] Dùng SUMMARY INDEX (LLM chọn)
+[2025-11-07 15:31:46] Lỗi trong query_rag: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per day (TPD): Limit 500000, Used 499988, Requested 2554. Please try again in 7m19.2576s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[2025-11-07 19:19:26]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-07 19:22:26] Nhận truy vấn doc_id='714386b8-1648-40b1-b99b-cbbad2fda0f8', question='tài liệu này nói về cái gì...'
+[2025-11-07 19:22:30] 🔍 LLM chọn công cụ: vector_retriever
+[2025-11-07 19:22:30] Dùng VECTORSTORE INDEX (LLM chọn hoặc fallback)
+[2025-11-07 19:22:31] Truy vấn hoàn tất cho '714386b8-1648-40b1-b99b-cbbad2fda0f8'.
+[2025-11-07 19:30:26]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-07 19:31:28] Nhận truy vấn doc_id='714386b8-1648-40b1-b99b-cbbad2fda0f8', question='hãy tóm tắt tài liệu giúp tôi...'
+[2025-11-07 19:31:31] 🔍 LLM chọn công cụ: summary_retriever
+[2025-11-07 19:31:31] Dùng SUMMARY INDEX (LLM chọn)
+[2025-11-07 19:39:24]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-07 19:59:47]  Nhận truy vấn doc_id='714386b8-1648-40b1-b99b-cbbad2fda0f8', question='tóm tắt tài liệu này...'
+[2025-11-07 19:59:48]  LLM chọn công cụ: summary_retriever
+[2025-11-07 19:59:48] Dùng SUMMARY INDEX (LLM chọn)
+[2025-11-07 20:06:06] Lỗi trong query_rag: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per day (TPD): Limit 500000, Used 498597, Requested 2751. Please try again in 3m52.9344s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[2025-11-07 20:06:19]  Nhận truy vấn doc_id='714386b8-1648-40b1-b99b-cbbad2fda0f8', question='khai báo biến...'
+[2025-11-07 20:06:20]  LLM chọn công cụ: vector_retriever
+[2025-11-07 20:06:20] Dùng VECTORSTORE INDEX (LLM chọn hoặc fallback)
+[2025-11-07 20:06:20] Query ngắn - bỏ qua HyDE/Decompose.
+[2025-11-07 20:06:23] Lỗi trong query_rag: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.1-8b-instant` in organization `org_01jz37d8mjecqs94ftb4w8ykg4` service tier `on_demand` on tokens per day (TPD): Limit 500000, Used 498759, Requested 1953. Please try again in 2m3.0336s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+[2025-11-07 20:09:54]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-07 20:12:09]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-07 20:12:45]  Nhận truy vấn doc_id='714386b8-1648-40b1-b99b-cbbad2fda0f8', question='tóm tắt tài liệu này...'
+[2025-11-07 20:12:46]  LLM chọn công cụ: summary_retriever
+[2025-11-07 20:12:46] Dùng SUMMARY INDEX (LLM chọn)
+[2025-11-07 20:25:22]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-07 20:26:15]  Nhận truy vấn doc_id='714386b8-1648-40b1-b99b-cbbad2fda0f8', question='khai báo biến...'
+[2025-11-07 20:26:16]  LLM chọn công cụ: vector_retriever
+[2025-11-07 20:26:16] Dùng VECTORSTORE INDEX (LLM chọn hoặc fallback)
+[2025-11-07 20:26:16] Query ngắn - bỏ qua HyDE/Decompose.
+[2025-11-07 20:26:17] Truy vấn hoàn tất cho '714386b8-1648-40b1-b99b-cbbad2fda0f8'.
+[2025-11-07 20:27:29]  Nhận truy vấn doc_id='714386b8-1648-40b1-b99b-cbbad2fda0f8', question='tóm tắt tài liệu...'
+[2025-11-07 20:27:30]  LLM chọn công cụ: summary_retriever
+[2025-11-07 20:27:30] Dùng SUMMARY INDEX (LLM chọn)
+[2025-11-07 20:28:29]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-07 20:28:49]  Nhận truy vấn doc_id='714386b8-1648-40b1-b99b-cbbad2fda0f8', question='khai báo biến...'
+[2025-11-07 20:28:50]  LLM chọn công cụ: vector_retriever
+[2025-11-07 20:28:50] Dùng VECTORSTORE INDEX (LLM chọn hoặc fallback)
+[2025-11-07 20:28:50] Query ngắn - bỏ qua HyDE/Decompose.
+[2025-11-07 20:28:51] Truy vấn hoàn tất cho '714386b8-1648-40b1-b99b-cbbad2fda0f8'.
+[2025-11-07 20:29:17]  Nhận truy vấn doc_id='714386b8-1648-40b1-b99b-cbbad2fda0f8', question='hãy cho tôi chi í dụ về khai cbaos biến trong c++...'
+[2025-11-07 20:29:17]  LLM chọn công cụ: vector_retriever
+[2025-11-07 20:29:17] Dùng VECTORSTORE INDEX (LLM chọn hoặc fallback)
+[2025-11-07 20:29:17] Áp dụng HyDE + Step Decompose cho câu hỏi phức tạp...
+[2025-11-07 20:29:20] Query sau khi biến đổi: Dưới đây là các câu trả lời cho các câu hỏi con:
+
+1. Để khai báo biến trong C++, bạn cần sử dụng từ ...
+[2025-11-07 20:29:41] Truy vấn hoàn tất cho '714386b8-1648-40b1-b99b-cbbad2fda0f8'.
+[2025-11-08 16:13:54]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-08 16:17:59]  Nhận truy vấn doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5', question='cách khai báo biến...'
+[2025-11-08 16:18:01]  LLM chọn công cụ: vector_retriever
+[2025-11-08 16:18:01] Dùng VECTORSTORE INDEX (LLM chọn hoặc fallback)
+[2025-11-08 16:18:01] Query ngắn - bỏ qua HyDE/Decompose.
+[2025-11-08 16:18:02] Truy vấn hoàn tất cho '4d729787-3084-47c0-87ac-9b9e8c099ab5'.
+[2025-11-08 17:41:18]  Nhận truy vấn doc_id='714386b8-1648-40b1-b99b-cbbad2fda0f8', question='cách khai báo biến...'
+[2025-11-08 17:41:18]  LLM chọn công cụ: vector_retriever
+[2025-11-08 17:41:18] Dùng VECTORSTORE INDEX (LLM chọn hoặc fallback)
+[2025-11-08 17:41:18] Query ngắn - bỏ qua HyDE/Decompose.
+[2025-11-08 17:41:19] Truy vấn hoàn tất cho '714386b8-1648-40b1-b99b-cbbad2fda0f8'.
+[2025-11-08 17:42:15]  Nhận truy vấn doc_id='714386b8-1648-40b1-b99b-cbbad2fda0f8', question='ví dụ ve cách khaiiisf bào biens trong c++ sfgh...'
+[2025-11-08 17:42:15]  LLM chọn công cụ: vector_retriever
+[2025-11-08 17:42:15] Dùng VECTORSTORE INDEX (LLM chọn hoặc fallback)
+[2025-11-08 17:42:15] Query ngắn - bỏ qua HyDE/Decompose.
+[2025-11-08 17:42:16] Truy vấn hoàn tất cho '714386b8-1648-40b1-b99b-cbbad2fda0f8'.
+[2025-11-08 17:42:41]  Nhận truy vấn doc_id='714386b8-1648-40b1-b99b-cbbad2fda0f8', question='ví dụ ve rõ ràng về cách khaiiisf bào biens trong c++ sfgh...'
+[2025-11-08 17:42:42]  LLM chọn công cụ: vector_retriever
+[2025-11-08 17:42:42] Dùng VECTORSTORE INDEX (LLM chọn hoặc fallback)
+[2025-11-08 17:42:42] Áp dụng HyDE + Step Decompose cho câu hỏi phức tạp...
+[2025-11-08 17:42:44] Query sau khi biến đổi: 1. Để khai báo biến trong C++, bạn cần sử dụng từ khóa nào?
+Trả lời: Từ khóa "int" hoặc loại biến kh...
+[2025-11-08 17:43:09] Truy vấn hoàn tất cho '714386b8-1648-40b1-b99b-cbbad2fda0f8'.
+[2025-11-11 09:37:46]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-11 10:52:24]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-11 10:53:49] ⚙️ Sinh summary + slides cho doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5' (retriever-based)
+[2025-11-11 10:56:36] ✅ Sinh tóm tắt xong (1796 ký tự).
+[2025-11-11 10:56:43] ✅ Sinh thành công 5 slide cho doc_id=4d729787-3084-47c0-87ac-9b9e8c099ab5
+[2025-11-11 10:56:43] 📤 Gửi summary -> 401
+[2025-11-11 10:56:43] 📤 Gửi slide 2 -> 401
+[2025-11-11 10:56:43] 📤 Gửi slide 3 -> 401
+[2025-11-11 10:56:43] 📤 Gửi slide 4 -> 401
+[2025-11-11 10:56:43] 📤 Gửi slide 5 -> 401
+[2025-11-11 10:56:43] 📤 Gửi slide 6 -> 401
+[2025-11-11 10:56:43] 🎯 Hoàn tất generate-summary-and-slides.
+[2025-11-11 11:14:24] ⚙️ Sinh summary + slides cho doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5' (retriever-based)
+[2025-11-11 11:14:38]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-11 11:17:14] ✅ Sinh tóm tắt xong (1464 ký tự).
+[2025-11-11 11:17:20] ✅ Sinh thành công 5 slide cho doc_id=4d729787-3084-47c0-87ac-9b9e8c099ab5
+[2025-11-11 11:17:20] 📤 Gửi summary -> 200
+[2025-11-11 11:17:20] 📤 Gửi slide 2 -> 200
+[2025-11-11 11:17:20] 📤 Gửi slide 3 -> 200
+[2025-11-11 11:17:21] 📤 Gửi slide 4 -> 200
+[2025-11-11 11:17:21] 📤 Gửi slide 5 -> 200
+[2025-11-11 11:17:21] 📤 Gửi slide 6 -> 200
+[2025-11-11 11:17:21] 🎯 Hoàn tất generate-summary-and-slides.
+[2025-11-11 11:28:46]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-11 12:06:45] ⚙️ Sinh summary + slides cho doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5' (retriever-based)
+[2025-11-11 12:08:10]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-11 13:51:36]  Bắt đầu generate-summary-and-slides cho doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5'
+[2025-11-11 13:51:36]  Đang tạo tóm tắt ngắn gọn (~200-300 từ)...
+[2025-11-11 13:54:14]  Sinh tóm tắt xong (1327 ký tự).
+[2025-11-11 13:54:14]  Truy vấn nội dung chi tiết toàn bộ tài liệu để sinh slide...
+[2025-11-11 14:12:05]  Lấy nội dung tài liệu xong (2636 ký tự).
+[2025-11-11 14:12:05]  Đang sinh slide bằng LLM...
+[2025-11-11 14:12:16]  Sinh thành công 1 slide cho doc_id=4d729787-3084-47c0-87ac-9b9e8c099ab5
+[2025-11-11 14:12:17]  Gửi summary -> 200
+[2025-11-11 14:12:17] 📤 Gửi slide 1 -> 200
+[2025-11-11 14:12:17]  Hoàn tất generate-summary-and-slides.
+[2025-11-11 14:19:25]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-11 14:20:38]  Bắt đầu generate-summary-and-slides cho doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5'
+[2025-11-11 14:20:38]  Đang tạo tóm tắt ngắn gọn (~200-300 từ)...
+[2025-11-11 14:23:20]  Sinh tóm tắt xong (1915 ký tự).
+[2025-11-11 14:23:20]  Truy vấn nội dung chi tiết toàn bộ tài liệu để sinh slide...
+[2025-11-11 14:36:37]  Lấy nội dung tài liệu xong (6178 ký tự).
+[2025-11-11 14:36:37]  Đang sinh slide bằng LLM...
+[2025-11-11 14:37:02]  Sinh thành công 11 slide cho doc_id=4d729787-3084-47c0-87ac-9b9e8c099ab5
+[2025-11-11 14:37:02]  Gửi summary -> 200
+[2025-11-11 14:37:03] 📤 Gửi slide 1 -> 200
+[2025-11-11 14:37:03] 📤 Gửi slide 4 -> 200
+[2025-11-11 14:37:03] 📤 Gửi slide 6 -> 200
+[2025-11-11 14:37:03] 📤 Gửi slide 8 -> 200
+[2025-11-11 14:37:03] 📤 Gửi slide 10 -> 200
+[2025-11-11 14:37:03] 📤 Gửi slide 12 -> 200
+[2025-11-11 14:37:03] 📤 Gửi slide 14 -> 200
+[2025-11-11 14:37:03] 📤 Gửi slide 16 -> 200
+[2025-11-11 14:37:03] 📤 Gửi slide 18 -> 200
+[2025-11-11 14:37:03] 📤 Gửi slide 20 -> 200
+[2025-11-11 14:37:03] 📤 Gửi slide 22 -> 200
+[2025-11-11 14:37:03]  Hoàn tất generate-summary-and-slides.
+[2025-11-11 14:43:15]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-11 14:44:00] ⚙️ Bắt đầu generate-summary-and-slides cho doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5'
+[2025-11-11 14:44:00] 📘 Tạo tóm tắt ngắn (~200-300 từ)...
+[2025-11-11 14:46:46] ✅ Sinh tóm tắt xong (915 ký tự).
+[2025-11-11 14:46:46] 📖 Lấy nội dung chi tiết toàn bộ tài liệu (similarity_top_k=10)...
+[2025-11-11 14:51:02] ✅ Lấy nội dung tài liệu xong (2256 ký tự).
+[2025-11-11 14:51:02] 🤖 Gửi prompt sinh slide lần 1...
+[2025-11-11 14:51:12] === RAW SLIDE OUTPUT (preview 2000 chars) ===
+[2025-11-11 14:51:12] Dưới đây là 7 slide bài giảng về "Câu lệnh trong lập trình":
+
+**Slide 1: Giới thiệu về lập trình và các khái niệm cơ bản**
+
+Nội dung: Lập trình là quá trình tạo ra các chương trình máy tính bằng cách sử dụng các ngôn ngữ lập trình. Để biểu diễn các điều kiện, chúng ta sử dụng các toán tử quan hệ như ==, >, <, >=, <= và !=. Để thực hiện các phép toán trên các giá trị, chúng ta sử dụng các toán tử trong toán học như cộng, trừ, nhân, chia, v.v. Để tổ hợp nhiều biểu thức quan hệ với nhau, chúng ta sử dụng các toán tử luận lý như AND (&&), OR (||) và NOT (!).
+
+**Slide 2: Câu lệnh đơn và câu lệnh phức**
+
+Nội dung: Câu lệnh đơn chỉ gồm một câu lệnh. Ví dụ: a = 2912;. Câu lệnh phức gồm nhiều câu lệnh đơn được bao bởi { và }. Ví dụ: { a = 2912; b = 1706; }. Câu lệnh phức giúp chúng ta thực hiện nhiều hành động trong một lần thực thi.
+
+**Slide 3: Thư viện và cú pháp**
+
+Nội dung: Để xuất thông tin, chúng ta sử dụng hàm `printf()` với cú pháp `printf("<chuỗi định dạng>[, <ds1>, <ds2>, …]);`. Ví dụ: `printf("Hello, world!");`. Để nhập thông tin, chúng ta sử dụng hàm `scanf()` với cú pháp `scanf("<chuỗi định dạng>[, <ds1>, <ds2>, …]);`. Ví dụ: `scanf("%d", &a); // Nhập giá trị cho biến a`. Để sử dụng các hàm toán học, chúng ta sử dụng thư viện `<math.h>`.
+
+**Slide 4: Ví dụ về sử dụng hàm `printf()` và `scanf()`**
+
+Nội dung: Ví dụ về sử dụng hàm `printf()` để xuất chuỗi "bang" và giá trị của a + b: `printf("%d bang %d\n", a, a + b);`. Ví dụ về sử dụng hàm `printf()` để xuất giá trị của a + b: `printf("%d\n", a + b);`. Ví dụ về sử dụng hàm `printf()` để xuất chuỗi "bang" và giá trị của a + b: `printf("%d cong %d bang %d\n", a, b, a + b);`. Ví dụ về sử dụng hàm `scanf()` để nhập giá trị cho biến a: `scanf("%d", &a);`.
+
+**Slide 5: Các hàm hữu ích khác**
+
+Nội dung: Hàm `sqrt()` để lấy căn bậc hai của một số. Ví dụ: `float kq1 = sqrt(x);`. Hàm `pow()` để lấy số mũ của một số. Ví dụ: `int kq2 = pow(x, y);`. Hàm `abs()` để lấy giá trị tuyệt đối của một số. Ví dụ: `int kq5 = abs(z);`. Hàm
+[2025-11-11 14:51:12] 🔎 Parse lần 1 được 7 slide.
+[2025-11-11 14:51:12] ✅ Chuẩn bị tổng cộng 8 slide (bao gồm intro).
+[2025-11-11 14:51:13] 📤 Gửi summary -> 200
+[2025-11-11 14:51:13] 📤 Gửi slide 1 -> 200
+[2025-11-11 14:51:13] 📤 Gửi slide 2 -> 200
+[2025-11-11 14:51:13] 📤 Gửi slide 3 -> 200
+[2025-11-11 14:51:13] 📤 Gửi slide 4 -> 200
+[2025-11-11 14:51:13] 📤 Gửi slide 5 -> 200
+[2025-11-11 14:51:13] 📤 Gửi slide 6 -> 200
+[2025-11-11 14:51:13] 📤 Gửi slide 7 -> 200
+[2025-11-11 14:51:13] 📤 Gửi slide 8 -> 200
+[2025-11-11 14:51:13] 🎯 Hoàn tất generate-summary-and-slides.
+[2025-11-11 15:59:34]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-11 16:00:20] 🧠 Bắt đầu generate-mindmap cho doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5'
+[2025-11-11 16:00:20] 🤖 Gọi LLM để sinh cấu trúc mindmap (JSON tree)...
+[2025-11-11 16:03:25] === RAW MINDMAP OUTPUT (preview 1000 chars) ===
+[2025-11-11 16:03:25] Dưới đây là cây mindmap logic cho nội dung tài liệu:
+
+```json
+[
+  {
+    "title": "Giới thiệu",
+    "description": "Tóm tắt toàn bộ nội dung tài liệu.",
+    "children": [
+      {
+        "title": "Khái niệm cơ bản",
+        "description": "Giới thiệu về các khái niệm cơ bản trong lập trình.",
+        "children": [
+          {
+            "title": "Nhập môn lập trình",
+            "description": "Giới thiệu về lập trình và các khái niệm cơ bản.",
+            "children": []
+          },
+          {
+            "title": "Các kiểu dữ liệu cơ sở",
+            "description": "Giới thiệu về các kiểu dữ liệu cơ sở trong lập trình.",
+            "children": [
+              {
+                "title": "Kiểu số nguyên",
+                "description": "Giới thiệu về kiểu số nguyên và các đặc điểm của nó.",
+                "children": []
+              },
+              {
+                "title": "Kiểu số thực",
+                "description": "Giới thiệu về kiểu số thực và các đặc điểm của nó.",
+      
+[2025-11-11 16:03:25] ⚠️ Lỗi parse JSON từ LLM: Expecting value: line 1 column 1 (char 0)
+[2025-11-11 16:03:25] ❌ Lỗi generate_mindmap: Không thể parse JSON mindmap hợp lệ.
+[2025-11-11 16:05:31]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-11 16:06:07] 🧠 Bắt đầu generate-mindmap cho doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5'
+[2025-11-11 16:06:07] 🤖 Gọi LLM để sinh cấu trúc mindmap (JSON tree)...
+[2025-11-11 16:08:54] === RAW MINDMAP OUTPUT (preview 1000 chars) ===
+[2025-11-11 16:08:54] Dưới đây là cây mindmap logic cho nội dung tài liệu:
+
+```json
+[
+  {
+    "title": "Giới thiệu",
+    "description": "Tóm tắt toàn bộ nội dung tài liệu.",
+    "children": [
+      {
+        "title": "Khái niệm cơ bản",
+        "description": "Giới thiệu về các khái niệm cơ bản trong lập trình C.",
+        "children": [
+          {
+            "title": "Loại biến",
+            "description": "Giới thiệu về các loại biến trong C.",
+            "children": [
+              {
+                "title": "Biến số nguyên",
+                "description": "Giải thích về biến số nguyên trong C.",
+                "children": []
+              },
+              {
+                "title": "Biến số thực",
+                "description": "Giải thích về biến số thực trong C.",
+                "children": []
+              },
+              {
+                "title": "Biến ký tự",
+                "description": "Giải thích về biến ký tự trong C.",
+                "children": []
+              },
+              {
+   
+[2025-11-11 16:08:54] ⚠️ Lỗi parse JSON từ LLM: Expecting value: line 1 column 1 (char 0)
+[2025-11-11 16:08:54] ❌ Lỗi generate_mindmap: Không thể parse JSON mindmap hợp lệ.
+[2025-11-11 16:13:49]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-11 16:14:35] 🧠 Bắt đầu generate-mindmap cho doc_id='4d729787-3084-47c0-87ac-9b9e8c099ab5'
+[2025-11-11 16:19:14] 🤖 Gọi LLM để sinh cấu trúc mindmap (JSON tree)...
+[2025-11-11 16:19:33] === RAW MINDMAP OUTPUT (preview 1000 chars) ===
+[2025-11-11 16:19:33] [
+  {
+    "title": "Giới Thiệu",
+    "description": "Lập trình là một kỹ năng quan trọng trong công nghệ thông tin.",
+    "children": [
+      {
+        "title": "Các Kiểu Dữ Liệu Cơ Sơ",
+        "description": "Kiểu số nguyên, kiểu số thực, kiểu luận lý, kiểu ký tự.",
+        "children": [
+          {
+            "title": "Kiểu Số Nguyên",
+            "description": "Giá trị là các số nguyên, có thể có dấu hoặc không dấu."
+          },
+          {
+            "title": "Kiểu Số Thực",
+            "description": "Giá trị là các số thực, có độ chính xác đơn hoặc kép."
+          },
+          {
+            "title": "Kiểu Luận Lý",
+            "description": "Giá trị đúng hoặc sai."
+          },
+          {
+            "title": "Kiểu Ký Tự",
+            "description": "256 ký tự trong bảng mã ASCII."
+          }
+        ]
+      },
+      {
+        "title": "Biến",
+        "description": "Để gán giá trị cho biến, sử dụng các toán tử 1 ngôi (tăng/giảm 1 đơn vị) hoặc các toán tử 2 ngôi (+, -, *,
+[2025-11-11 16:19:33] ✅ Parse JSON mindmap thành công.
+[2025-11-11 16:19:34] ✅ Import mindmap thành công vào backend.
+[2025-11-11 16:46:19]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-11 16:54:34]  Bắt đầu chạy RAG Service trên cổng 8000...
+[2025-11-12 13:43:16]  Bắt đầu chạy RAG Service trên cổng 8000...
